@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop Undercharging - Freelancer Rate Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coal: #1a1a1a;
+            --slate: #2d2d2d;
+            --ash: #6b6b6b;
+            --cream: #f8f6f3;
+            --accent: #d4572a;
+            --accent-dark: #a03d1a;
+        }
+ 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+ 
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--coal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+ 
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            background: linear-gradient(135deg, var(--cream) 0%, #ece8e1 100%);
+        }
+ 
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(212, 87, 42, 0.02) 2px, rgba(212, 87, 42, 0.02) 4px),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(212, 87, 42, 0.02) 2px, rgba(212, 87, 42, 0.02) 4px);
+            pointer-events: none;
+        }
+ 
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+ 
+        .eyebrow {
+            font-size: 0.875rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+ 
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            color: var(--coal);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+ 
+        h1 .highlight {
+            color: var(--accent);
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+        }
+ 
+        .subheading {
+            font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+            color: var(--ash);
+            max-width: 700px;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+        }
+ 
+        /* Email Form */
+        .email-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 600px;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+        }
+ 
+        .email-input {
+            flex: 1;
+            padding: 1.125rem 1.5rem;
+            font-size: 1rem;
+            border: 2px solid var(--coal);
+            background: white;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.3s ease;
+        }
+ 
+        .email-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(212, 87, 42, 0.1);
+        }
+ 
+        .submit-btn {
+            padding: 1.125rem 2.5rem;
+            background: var(--coal);
+            color: var(--cream);
+            border: 2px solid var(--coal);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-family: 'DM Sans', sans-serif;
+            white-space: nowrap;
+        }
+ 
+        .submit-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 87, 42, 0.3);
+        }
+ 
+        .form-note {
+            font-size: 0.875rem;
+            color: var(--ash);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.8s forwards;
+        }
+ 
+        /* Stats Section */
+        .stats {
+            padding: 6rem 2rem;
+            background: var(--coal);
+            color: var(--cream);
+        }
+ 
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+        }
+ 
+        .stat {
+            text-align: center;
+        }
+ 
+        .stat-number {
+            font-family: 'Crimson Pro', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+ 
+        .stat-label {
+            font-size: 1.125rem;
+            color: var(--cream);
+            opacity: 0.9;
+        }
+ 
+        /* How It Works */
+        .how-it-works {
+            padding: 8rem 2rem;
+            background: var(--cream);
+        }
+ 
+        .section-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 5rem;
+            color: var(--coal);
+        }
+ 
+        .steps {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            gap: 4rem;
+        }
+ 
+        .step {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+ 
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--accent);
+            color: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            border-radius: 50%;
+        }
+ 
+        .step-content h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--coal);
+        }
+ 
+        .step-content p {
+            color: var(--ash);
+            font-size: 1.125rem;
+            line-height: 1.7;
+        }
+ 
+        /* Problem Section */
+        .problem {
+            padding: 8rem 2rem;
+            background: var(--slate);
+            color: var(--cream);
+        }
+ 
+        .problem-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+ 
+        .problem h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+ 
+        .problem-list {
+            list-style: none;
+            margin: 3rem 0;
+        }
+ 
+        .problem-list li {
+            font-size: 1.25rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(248, 246, 243, 0.1);
+            position: relative;
+            padding-left: 2.5rem;
+        }
+ 
+        .problem-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+ 
+        /* CTA Section */
+        .cta {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: var(--cream);
+            text-align: center;
+        }
+ 
+        .cta h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+ 
+        .cta p {
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+ 
+        .cta .email-form {
+            margin: 0 auto 1.5rem;
+        }
+ 
+        .cta .email-input {
+            border-color: var(--cream);
+            background: rgba(255, 255, 255, 0.95);
+        }
+ 
+        .cta .submit-btn {
+            background: var(--cream);
+            color: var(--accent);
+            border-color: var(--cream);
+        }
+ 
+        .cta .submit-btn:hover {
+            background: var(--coal);
+            color: var(--cream);
+            border-color: var(--coal);
+        }
+ 
+        .cta .form-note {
+            color: var(--cream);
+            opacity: 0.9;
+        }
+ 
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            background: var(--coal);
+            color: var(--ash);
+            text-align: center;
+        }
+ 
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+ 
+        /* Responsive */
+        @media (max-width: 768px) {
+            .email-form {
+                flex-direction: column;
+            }
+ 
+            .submit-btn {
+                width: 100%;
+            }
+ 
+            .step {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+ 
+            .step-number {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+ 
+            .stats-grid {
+                gap: 3rem;
+            }
+        }
+ 
+        /* Success message */
+        .success-message {
+            display: none;
+            padding: 1rem 1.5rem;
+            background: #2d5016;
+            color: white;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+ 
+        .success-message.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">For Freelancers Who Are Done Guessing</div>
+            <h1>Stop leaving <span class="highlight">$30,000</span> on the table.</h1>
+            <p class="subheading">
+                Most freelancers undercharge by thousands per project. Not because they're bad at what they do—because they don't know what the market actually pays. We fix that.
+            </p>
+            <div class="success-message" id="successMessage">
+                ✓ You're on the list! Check your email for next steps.
+            </div>
+            <form class="email-form" id="heroForm">
+                <input 
+                    type="email" 
+                    class="email-input" 
+                    placeholder="your@email.com" 
+                    required
+                    id="heroEmail"
+                >
+                <button type="submit" class="submit-btn">Get Early Access</button>
+            </form>
+            <p class="form-note">Join 500+ freelancers building their pricing confidence. No spam, ever.</p>
+        </div>
+    </section>
+ 
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat">
+                <div class="stat-number">37%</div>
+                <div class="stat-label">Average underprice on projects</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">$6,200</div>
+                <div class="stat-label">Lost per project for mid-level freelancers</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">2 min</div>
+                <div class="stat-label">To get your personalized rate report</div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="problem-content">
+            <h2>You know you're good at what you do. You just don't know what to charge.</h2>
+            <ul class="problem-list">
+                <li>Reddit threads give you $50-200 ranges that mean nothing</li>
+                <li>Upwork and Fiverr show you race-to-bottom platform rates</li>
+                <li>Your gut says "maybe $5k?" but you have no idea if that's insulting or insane</li>
+                <li>You've lost clients by pricing too high—and lost money by pricing too low</li>
+                <li>Every proposal feels like a blind guess with thousands of dollars at stake</li>
+            </ul>
+            <p style="font-size: 1.25rem; margin-top: 3rem; line-height: 1.7;">
+                The freelancers making serious money aren't smarter than you. They just know what the market actually pays—and how to ask for it without flinching.
+            </p>
+        </div>
+    </section>
+ 
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <h2 class="section-title">Here's how it works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Upload your past invoices</h3>
+                    <p>Anonymized, secure. We just need to see what you charged and what you delivered. Takes 60 seconds.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Get your market benchmark</h3>
+                    <p>We compare you to hundreds of real projects. Not salary surveys—actual invoices from freelancers doing work like yours.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Price your next project with confidence</h3>
+                    <p>Tell us what you're building. We'll show you what it's worth—backed by data, not guesswork. Then we help you practice asking for it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Stop wondering. Start earning.</h2>
+        <p>Join the early access list. First 100 users get lifetime access to benchmarking for free.</p>
+        <div class="success-message" id="ctaSuccessMessage">
+            ✓ You're on the list! Check your email for next steps.
+        </div>
+        <form class="email-form" id="ctaForm">
+            <input 
+                type="email" 
+                class="email-input" 
+                placeholder="your@email.com" 
+                required
+                id="ctaEmail"
+            >
+            <button type="submit" class="submit-btn">Get Early Access</button>
+        </form>
+        <p class="form-note">Free benchmark report. No credit card required.</p>
+    </section>
+ 
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Rate Intelligence. Built by freelancers, for freelancers.</p>
+    </footer>
+ 
+    <script>
+        // ============================================
+        // GOOGLE FORMS CONFIGURATION
+        // ============================================
+        const GOOGLE_FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSd4Hh6-vQki5tNgxH8Q9nN2GeeKV0mwbzYrjK3d__uqXabU-A/formResponse';
+        const GOOGLE_FORM_EMAIL_ENTRY = 'entry.1630873051';
+ 
+        // Handle form submissions to Google Forms
+        function handleFormSubmit(formId, emailId, successMessageId) {
+            const form = document.getElementById(formId);
+            const emailInput = document.getElementById(emailId);
+            const successMessage = document.getElementById(successMessageId);
+ 
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const emailValue = emailInput.value;
+                
+                // Create hidden iframe for Google Forms submission
+                const iframe = document.createElement('iframe');
+                iframe.name = 'hidden_iframe_' + formId;
+                iframe.style.display = 'none';
+                document.body.appendChild(iframe);
+                
+                // Create form data
+                const formData = new FormData();
+                formData.append(GOOGLE_FORM_EMAIL_ENTRY, emailValue);
+                
+                // Submit to Google Forms via fetch
+                fetch(GOOGLE_FORM_ACTION, {
+                    method: 'POST',
+                    body: formData,
+                    mode: 'no-cors' // Required for Google Forms
+                })
+                .then(() => {
+                    // Show success message
+                    successMessage.classList.add('show');
+                    
+                    // Clear form
+                    emailInput.value = '';
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        successMessage.classList.remove('show');
+                    }, 5000);
+                    
+                    // Remove iframe
+                    document.body.removeChild(iframe);
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                    // Still show success (Google Forms with no-cors doesn't return errors properly)
+                    successMessage.classList.add('show');
+                    emailInput.value = '';
+                    setTimeout(() => {
+                        successMessage.classList.remove('show');
+                    }, 5000);
+                });
+            });
+        }
+ 
+        // Initialize both forms
+        handleFormSubmit('heroForm', 'heroEmail', 'successMessage');
+        handleFormSubmit('ctaForm', 'ctaEmail', 'ctaSuccessMessage');
+ 
+        // Smooth scroll for any future internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
