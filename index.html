@@ -94,7 +94,7 @@
         .subheading {
             font-size: clamp(1.125rem, 2.5vw, 1.5rem);
             color: var(--ash);
-            max-width: 700px;
+            max-width: 750px;
             margin-bottom: 3rem;
             line-height: 1.7;
             opacity: 0;
@@ -156,6 +156,90 @@
             animation: fadeInUp 0.8s ease 0.8s forwards;
         }
  
+        /* Product Preview */
+        .product-preview {
+            margin-top: 4rem;
+            padding: 3rem;
+            background: white;
+            border: 3px solid var(--coal);
+            box-shadow: 12px 12px 0 var(--coal);
+            max-width: 800px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 1s forwards;
+        }
+ 
+        .preview-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+ 
+        .preview-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--coal);
+        }
+ 
+        .preview-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--cream);
+            margin-bottom: 2rem;
+        }
+ 
+        .stat-item {
+            text-align: left;
+        }
+ 
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--ash);
+            margin-bottom: 0.5rem;
+        }
+ 
+        .stat-value {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--coal);
+            line-height: 1;
+        }
+ 
+        .stat-change {
+            display: inline-block;
+            margin-left: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            background: #fef2f2;
+            color: #dc2626;
+            font-size: 0.875rem;
+            font-weight: 700;
+            font-family: 'DM Sans', sans-serif;
+        }
+ 
+        .preview-insight {
+            background: var(--cream);
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+        }
+ 
+        .preview-insight strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+ 
+        .preview-insight p {
+            color: var(--ash);
+            line-height: 1.7;
+        }
+ 
         /* Stats Section */
         .stats {
             padding: 6rem 2rem;
@@ -190,8 +274,8 @@
             opacity: 0.9;
         }
  
-        /* How It Works */
-        .how-it-works {
+        /* Features Section */
+        .features {
             padding: 8rem 2rem;
             background: var(--cream);
         }
@@ -203,6 +287,57 @@
             text-align: center;
             margin-bottom: 5rem;
             color: var(--coal);
+        }
+ 
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 4rem;
+        }
+ 
+        .feature {
+            text-align: left;
+        }
+ 
+        .feature-number {
+            font-family: 'Crimson Pro', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--accent);
+            opacity: 0.2;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+ 
+        .feature h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--coal);
+        }
+ 
+        .feature p {
+            color: var(--ash);
+            font-size: 1.125rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+ 
+        .feature-example {
+            font-size: 0.875rem;
+            font-style: italic;
+            color: var(--ash);
+            padding: 1rem;
+            background: white;
+            border-left: 3px solid var(--accent);
+        }
+ 
+        /* How It Works */
+        .how-it-works {
+            padding: 8rem 2rem;
+            background: white;
         }
  
         .steps {
@@ -287,6 +422,37 @@
             font-weight: 700;
         }
  
+        /* FAQ Section */
+        .faq {
+            padding: 8rem 2rem;
+            background: var(--cream);
+        }
+ 
+        .faq-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            gap: 2rem;
+        }
+ 
+        .faq-item {
+            background: white;
+            padding: 2.5rem;
+            border: 2px solid var(--coal);
+        }
+ 
+        .faq-item h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--coal);
+        }
+ 
+        .faq-item p {
+            color: var(--ash);
+            line-height: 1.7;
+        }
+ 
         /* CTA Section */
         .cta {
             padding: 8rem 2rem;
@@ -345,6 +511,21 @@
             text-align: center;
         }
  
+        /* Success message */
+        .success-message {
+            display: none;
+            padding: 1rem 1.5rem;
+            background: #2d5016;
+            color: white;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+ 
+        .success-message.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+ 
         /* Animations */
         @keyframes fadeInUp {
             from {
@@ -381,22 +562,10 @@
             .stats-grid {
                 gap: 3rem;
             }
-        }
  
-        /* Success message */
-        .success-message {
-            display: none;
-            padding: 1rem 1.5rem;
-            background: #2d5016;
-            color: white;
-            border-radius: 4px;
-            margin-bottom: 1rem;
-            font-weight: 500;
-        }
- 
-        .success-message.show {
-            display: block;
-            animation: fadeInUp 0.5s ease;
+            .product-preview {
+                padding: 2rem;
+            }
         }
     </style>
 </head>
@@ -404,10 +573,10 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <div class="eyebrow">For Freelancers Who Are Done Guessing</div>
+            <div class="eyebrow">Real Data. Real Prices. Real Confidence.</div>
             <h1>Stop leaving <span class="highlight">$30,000</span> on the table.</h1>
             <p class="subheading">
-                Most freelancers undercharge by thousands per project. Not because they're bad at what they do—because they don't know what the market actually pays. We fix that.
+                Upload your past invoices. See exactly how you compare to hundreds of real freelance projects. Get pricing recommendations backed by actual transaction data—not guesswork.
             </p>
             <div class="success-message" id="successMessage">
                 ✓ You're on the list! Check your email for next steps.
@@ -422,7 +591,36 @@
                 >
                 <button type="submit" class="submit-btn">Get Early Access</button>
             </form>
-            <p class="form-note">Join 500+ freelancers building their pricing confidence. No spam, ever.</p>
+            <p class="form-note">First 100 users get lifetime free benchmarking. No credit card required.</p>
+ 
+            <!-- Product Preview -->
+            <div class="product-preview">
+                <div class="preview-label">Your Rate Report Preview</div>
+                <h2 class="preview-title">Based on your last 5 projects</h2>
+                
+                <div class="preview-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Your Average Rate</div>
+                        <div class="stat-value">$4,200</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Market Average</div>
+                        <div class="stat-value">
+                            $6,800
+                            <span class="stat-change">+62%</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Per Project Gap</div>
+                        <div class="stat-value" style="color: #dc2626;">$2,600</div>
+                    </div>
+                </div>
+ 
+                <div class="preview-insight">
+                    <strong>💡 Market Insight</strong>
+                    <p>Based on 147 similar web design projects in our database, you're pricing 38% below market. Freelancers with your experience level (3-5 years) typically charge $6,200-$7,400 for projects with these deliverables.</p>
+                </div>
+            </div>
         </div>
     </section>
  
@@ -435,11 +633,66 @@
             </div>
             <div class="stat">
                 <div class="stat-number">$6,200</div>
-                <div class="stat-label">Lost per project for mid-level freelancers</div>
+                <div class="stat-label">Left on the table per project</div>
             </div>
             <div class="stat">
                 <div class="stat-number">2 min</div>
-                <div class="stat-label">To get your personalized rate report</div>
+                <div class="stat-label">To get your personalized benchmark</div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">What you'll get</h2>
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-number">01</div>
+                <h3>Real Transaction Benchmarks</h3>
+                <p>Our data comes from actual invoices—not self-reported surveys. See what clients really paid, not what freelancers wish they got.</p>
+                <div class="feature-example">"Based on 243 web design invoices from the last 6 months, similar projects average $6,800"</div>
+            </div>
+ 
+            <div class="feature">
+                <div class="feature-number">02</div>
+                <h3>Project Pricing Calculator</h3>
+                <p>Enter your project scope and get a market-backed price range. Know exactly what to charge before you send the proposal.</p>
+                <div class="feature-example">"5-page website + SEO setup = $5,200-$7,800 based on your 4 years experience"</div>
+            </div>
+ 
+            <div class="feature">
+                <div class="feature-number">03</div>
+                <h3>Negotiation Practice</h3>
+                <p>Practice defending your rate with AI-powered roleplay. Get feedback on how you handle objections and pushback.</p>
+                <div class="feature-example">AI Client: "That's over budget. Can you do $3,000?" → Practice your response, get feedback</div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <h2 class="section-title">How it works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Upload your past invoices</h3>
+                    <p>Anonymized and secure. We extract what you charged and what you delivered. Takes 60 seconds. PDFs, screenshots, anything works.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Get your market benchmark</h3>
+                    <p>We compare you to hundreds of real projects. Not salary surveys—actual invoices from freelancers doing work like yours.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Price your next project with confidence</h3>
+                    <p>Tell us what you're building. We show you what it's worth—backed by data. Then practice asking for it without flinching.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -456,35 +709,33 @@
                 <li>Every proposal feels like a blind guess with thousands of dollars at stake</li>
             </ul>
             <p style="font-size: 1.25rem; margin-top: 3rem; line-height: 1.7;">
-                The freelancers making serious money aren't smarter than you. They just know what the market actually pays—and how to ask for it without flinching.
+                The freelancers making serious money aren't smarter than you. They just know what the market actually pays—and how to ask for it.
             </p>
         </div>
     </section>
  
-    <!-- How It Works -->
-    <section class="how-it-works">
-        <h2 class="section-title">Here's how it works</h2>
-        <div class="steps">
-            <div class="step">
-                <div class="step-number">1</div>
-                <div class="step-content">
-                    <h3>Upload your past invoices</h3>
-                    <p>Anonymized, secure. We just need to see what you charged and what you delivered. Takes 60 seconds.</p>
-                </div>
+    <!-- FAQ Section -->
+    <section class="faq">
+        <h2 class="section-title">Common questions</h2>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h3>How is this different from salary surveys?</h3>
+                <p>Salary surveys ask "what do you make?" We collect actual invoices showing what clients paid. Self-reported data is often inflated or outdated. Our benchmarks come from real transactions.</p>
             </div>
-            <div class="step">
-                <div class="step-number">2</div>
-                <div class="step-content">
-                    <h3>Get your market benchmark</h3>
-                    <p>We compare you to hundreds of real projects. Not salary surveys—actual invoices from freelancers doing work like yours.</p>
-                </div>
+ 
+            <div class="faq-item">
+                <h3>Is my data private?</h3>
+                <p>Yes. We only extract pricing and deliverables. Client names and sensitive information stay encrypted. All benchmark data is anonymized. You control what you share.</p>
             </div>
-            <div class="step">
-                <div class="step-number">3</div>
-                <div class="step-content">
-                    <h3>Price your next project with confidence</h3>
-                    <p>Tell us what you're building. We'll show you what it's worth—backed by data, not guesswork. Then we help you practice asking for it.</p>
-                </div>
+ 
+            <div class="faq-item">
+                <h3>What if I'm just starting out?</h3>
+                <p>Perfect. You'll see exactly what entry-level freelancers charge for similar work. Even without past invoices, you can use the project calculator to price your first gigs.</p>
+            </div>
+ 
+            <div class="faq-item">
+                <h3>How often is the data updated?</h3>
+                <p>Every time a user uploads an invoice, our benchmarks update. You're seeing real-time market data, not year-old surveys. The more users, the better the data.</p>
             </div>
         </div>
     </section>
@@ -492,7 +743,7 @@
     <!-- CTA Section -->
     <section class="cta">
         <h2>Stop wondering. Start earning.</h2>
-        <p>Join the early access list. First 100 users get lifetime access to benchmarking for free.</p>
+        <p>Join the early access list. First 100 users get lifetime benchmarking for free.</p>
         <div class="success-message" id="ctaSuccessMessage">
             ✓ You're on the list! Check your email for next steps.
         </div>
@@ -515,13 +766,10 @@
     </footer>
  
     <script>
-        // ============================================
-        // GOOGLE FORMS CONFIGURATION
-        // ============================================
+        // Google Forms Configuration
         const GOOGLE_FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSd4Hh6-vQki5tNgxH8Q9nN2GeeKV0mwbzYrjK3d__uqXabU-A/formResponse';
         const GOOGLE_FORM_EMAIL_ENTRY = 'entry.1630873051';
  
-        // Handle form submissions to Google Forms
         function handleFormSubmit(formId, emailId, successMessageId) {
             const form = document.getElementById(formId);
             const emailInput = document.getElementById(emailId);
@@ -532,63 +780,30 @@
                 
                 const emailValue = emailInput.value;
                 
-                // Create hidden iframe for Google Forms submission
-                const iframe = document.createElement('iframe');
-                iframe.name = 'hidden_iframe_' + formId;
-                iframe.style.display = 'none';
-                document.body.appendChild(iframe);
-                
-                // Create form data
                 const formData = new FormData();
                 formData.append(GOOGLE_FORM_EMAIL_ENTRY, emailValue);
                 
-                // Submit to Google Forms via fetch
                 fetch(GOOGLE_FORM_ACTION, {
                     method: 'POST',
                     body: formData,
-                    mode: 'no-cors' // Required for Google Forms
+                    mode: 'no-cors'
                 })
                 .then(() => {
-                    // Show success message
                     successMessage.classList.add('show');
-                    
-                    // Clear form
                     emailInput.value = '';
-                    
-                    // Hide success message after 5 seconds
                     setTimeout(() => {
                         successMessage.classList.remove('show');
                     }, 5000);
-                    
-                    // Remove iframe
-                    document.body.removeChild(iframe);
                 })
-                .catch((error) => {
-                    console.error('Error:', error);
-                    // Still show success (Google Forms with no-cors doesn't return errors properly)
+                .catch(() => {
                     successMessage.classList.add('show');
                     emailInput.value = '';
-                    setTimeout(() => {
-                        successMessage.classList.remove('show');
-                    }, 5000);
                 });
             });
         }
  
-        // Initialize both forms
         handleFormSubmit('heroForm', 'heroEmail', 'successMessage');
         handleFormSubmit('ctaForm', 'ctaEmail', 'ctaSuccessMessage');
- 
-        // Smooth scroll for any future internal links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
     </script>
 </body>
 </html>
